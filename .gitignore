@@ -1,0 +1,40 @@
+# Heavy media & renders
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+
+# Dependencies & portable toolchains
+node_modules/
+.tools/
+.hyperframes/
+.cache/
+dist/
+build/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private project assets & working folders
+02_footage/
+03_audio/
+05_project-files/
+06_exports/
+research/
+videos/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

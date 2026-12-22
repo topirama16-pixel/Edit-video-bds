@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi"
+  data-composition-variables='[
+    {"id":"projectName","type":"string","label":"Project Name","default":"TÊN DỰ ÁN BĐS CAO CẤP"},
+    {"id":"projectSub","type":"string","label":"Subtitle","default":"ĐẠI ĐÔ THỊ BIỂN • KHU VỰC"},
+    {"id":"ctaText","type":"string","label":"CTA Button","default":"INBOX NGAY NHẬN BẢNG GIÁ"}
+  ]'
+>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1.0" />
+<title>BDS Luxury 9:16 — HyperFrames Template</title>
+<style>
+  /* Local Vietnamese + Latin Be Vietnam Pro fonts copied from @fontsource/be-vietnam-pro */
+  @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/be-vietnam-pro-vietnamese-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; }
+  @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; }
+  @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/be-vietnam-pro-vietnamese-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+  @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; }
+  @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/be-vietnam-pro-vietnamese-900-normal.woff2') format('woff2'); font-weight: 900; font-style: normal; }
+  @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/be-vietnam-pro-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; unicode-range: U+0000-00FF; }
+  @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/be-vietnam-pro-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; unicode-range: U+0000-00FF; }
+  @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/be-vietnam-pro-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-style: normal; unicode-range: U+0000-00FF; }
+
+  :root {
+    --glass: rgba(13, 34, 39, 0.90);
+    --gold-cta: #E0BC58;
+    --gold-hi: #FCE088;
+    --gold-border: #DCB868;
+    --white: #FFFFFF;
+    --muted: #CBD5E1;
+    --ink-gold: #1A3429;
+    --strike: #E45C60;
+    --font: 'Be Vietnam Pro', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #071317; font-family: var(--font); }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #071317; color: var(--white); }
+
+  .bg-video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; transform-origin: center center; }
+  .vignette { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(7,19,23,0.62) 0%, rgba(7,19,23,0.14) 24%, rgba(7,19,23,0.10) 64%, rgba(7,19,23,0.72) 100%); }
+  .dim-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: rgba(7,19,23,0.54); opacity: 0; }
+  .glass { background: var(--glass); border: 2px solid var(--gold-border); border-radius: 26px; box-shadow: 0 14px 36px rgba(0,0,0,0.48); }
+
+  #brand-pill-wrap { position: absolute; top: 96px; left: 50%; margin-left: -270px; width: 540px; z-index: 30; }
+  .brand-pill { padding: 16px 32px; text-align: center; }
+  .brand-title { font-size: 30px; font-weight: 800; color: var(--gold-hi); letter-spacing: 1px; text-transform: uppercase; }
+  .brand-sub { margin-top: 4px; font-size: 20px; font-weight: 600; color: var(--white); letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.92; }
+
+  .overlay-slot { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+  .head-card { position: absolute; top: 232px; left: 68px; right: 68px; padding: 24px 36px; text-align: center; }
+  .head-main { font-size: 46px; font-weight: 900; color: var(--gold-hi); text-transform: uppercase; line-height: 1.15; }
+  .head-sub { margin-top: 8px; font-size: 24px; font-weight: 600; color: var(--white); letter-spacing: 0.6px; text-transform: uppercase; }
+
+  .price-card { position: absolute; top: 232px; left: 64px; right: 64px; padding: 22px 36px 24px; text-align: center; }
+  .price-eyebrow { font-size: 30px; font-weight: 800; color: var(--gold-hi); text-transform: uppercase; padding-bottom: 12px; border-bottom: 1.5px solid rgba(220,184,104,0.45); }
+  .price-row { display: flex; align-items: center; justify-content: space-around; padding: 16px 0 10px; }
+  .price-lbl { font-size: 20px; font-weight: 600; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
+  .price-lbl-gold { color: var(--gold-hi); }
+  .price-old { position: relative; display: inline-block; margin-top: 6px; font-size: 50px; font-weight: 800; color: var(--muted); }
+  .strike-bar { position: absolute; left: -8px; top: 52%; height: 6px; width: calc(100% + 16px); background: var(--strike); border-radius: 3px; transform-origin: left center; }
+  .price-arrow { font-size: 44px; font-weight: 700; color: var(--gold-hi); }
+  /* Extra top margin + line-height prevents Vietnamese diacritics (Ỷ) from colliding with eyebrow label */
+  .price-new { margin-top: 16px; font-size: 72px; font-weight: 900; color: var(--gold-hi); line-height: 1.15; }
+  .price-note { font-size: 21px; color: var(--white); opacity: 0.9; }
+
+  .interrupt-card { position: absolute; top: 790px; left: 72px; right: 72px; padding: 34px 40px; text-align: center; }
+  .interrupt-title { font-size: 56px; font-weight: 900; color: var(--gold-hi); text-transform: uppercase; }
+  .interrupt-sub { margin-top: 12px; font-size: 28px; font-weight: 600; color: var(--white); }
+
+  .map-card { position: absolute; top: 540px; left: 64px; right: 64px; padding: 16px; overflow: hidden; }
+  .map-title { text-align: center; font-size: 24px; font-weight: 800; color: var(--gold-hi); text-transform: uppercase; margin-bottom: 12px; }
+  .map-viewport { width: 100%; height: 520px; border-radius: 16px; overflow: hidden; border: 1.5px solid rgba(220,184,104,0.55); }
+  .map-img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center center; }
+
+  .kpi-stack { position: absolute; top: 860px; left: 64px; right: 64px; display: flex; flex-direction: column; gap: 18px; }
+  .kpi-row { display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; border-radius: 22px; }
+  .kpi-left { display: flex; align-items: center; gap: 20px; }
+  .kpi-bar { width: 8px; height: 64px; border-radius: 4px; background: var(--gold-cta); flex-shrink: 0; }
+  .kpi-title { font-size: 22px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .kpi-desc { margin-top: 4px; font-size: 25px; font-weight: 600; color: var(--white); }
+  .kpi-val { font-size: 38px; font-weight: 900; color: var(--gold-hi); text-transform: uppercase; white-space: nowrap; }
+
+  .summary-card { position: absolute; top: 230px; left: 56px; right: 56px; padding: 22px 24px; text-align: center; }
+  .summary-eyebrow { font-size: 28px; font-weight: 800; color: var(--gold-hi); text-transform: uppercase; margin-bottom: 14px; }
+  .summary-grid { display: flex; align-items: stretch; justify-content: space-between; }
+  .summary-col { flex: 1; padding: 6px 10px; border-right: 1px solid rgba(220,184,104,0.4); }
+  .summary-col:last-child { border-right: none; }
+  .sum-lbl { font-size: 20px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .sum-val { margin-top: 4px; font-size: 38px; font-weight: 900; color: var(--gold-hi); }
+  .sum-note { margin-top: 4px; font-size: 18px; color: var(--white); opacity: 0.85; }
+
+  .dual-maps { position: absolute; top: 468px; left: 56px; right: 56px; display: flex; gap: 18px; }
+  .mini-map-card { flex: 1; padding: 14px; }
+  .mini-map-lbl { text-align: center; font-size: 20px; font-weight: 800; color: var(--gold-hi); text-transform: uppercase; margin-bottom: 10px; }
+  .mini-map-img { width: 100%; height: 290px; object-fit: cover; border-radius: 14px; display: block; border: 1px solid rgba(220,184,104,0.45); }
+
+  .bullets-card { position: absolute; top: 862px; left: 56px; right: 56px; padding: 24px 34px; }
+  .bullets-title { text-align: center; font-size: 24px; font-weight: 800; color: var(--gold-hi); text-transform: uppercase; margin-bottom: 14px; }
+  .bullet-item { font-size: 25px; font-weight: 600; color: var(--white); line-height: 1.55; }
+
+  .cta-wrap { position: absolute; top: 1152px; left: 64px; right: 64px; text-align: center; }
+  .cta-btn { background: linear-gradient(180deg, #EBC96E 0%, #D9B14C 100%); color: var(--ink-gold); border: 2.5px solid #FFF3C4; border-radius: 26px; padding: 24px 36px; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+  .cta-main { font-size: 40px; font-weight: 900; text-transform: uppercase; }
+  .cta-sub { margin-top: 4px; font-size: 22px; font-weight: 700; text-transform: uppercase; }
+
+  .sub-box { position: absolute; bottom: 248px; left: 72px; right: 72px; padding: 26px 34px; text-align: center; font-size: 38px; font-weight: 700; line-height: 1.32; color: var(--white); }
+  .sub-hl { color: var(--gold-hi); }
+  .source-tag { position: absolute; bottom: 184px; left: 50%; margin-left: -240px; width: 480px; text-align: center; background: rgba(13,34,39,0.78); border: 1px solid rgba(255,255,255,0.24); border-radius: 999px; padding: 8px 22px; font-size: 20px; font-weight: 500; color: var(--muted); }
+
+  #progress-track { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: rgba(255,255,255,0.16); z-index: 40; }
+  #progress-fill { width: 100%; height: 100%; background: var(--gold-cta); transform-origin: left center; }
+</style>
+</head>
+<body>
+<!-- Update data-duration to match the sum of your voiceover-driven beat slots -->
+<div id="root" data-composition-id="bds-luxury-reel" data-start="0" data-duration="41.5" data-width="1080" data-height="1920" data-fps="30">
+
+  <!-- FOOTAGE TRACK (Lane 0) -->
+  <video id="vid-s1" class="clip bg-video" data-start="0" data-duration="5.5" data-track-index="0" src="assets/clips/s1_hero.mp4" muted playsinline></video>
+  <video id="vid-s2" class="clip bg-video" data-start="5.5" data-duration="5.5" data-track-index="0" src="assets/clips/s2_villa.mp4" muted playsinline></video>
+  <video id="vid-s3" class="clip bg-video" data-start="11" data-duration="4.5" data-track-index="0" src="assets/clips/s3_bay.mp4" muted playsinline></video>
+  <video id="vid-s4" class="clip bg-video" data-start="15.5" data-duration="6" data-track-index="0" src="assets/clips/s4_townhouse.mp4" muted playsinline></video>
+  <video id="vid-s5" class="clip bg-video" data-start="21.5" data-duration="7" data-track-index="0" src="assets/clips/s5_finance.mp4" muted playsinline></video>
+  <video id="vid-s6a" class="clip bg-video" data-start="28.5" data-duration="3" data-track-index="0" src="assets/clips/s6a_amenity1.mp4" muted playsinline></video>
+  <video id="vid-s6b" class="clip bg-video" data-start="31.5" data-duration="3" data-track-index="0" src="assets/clips/s6b_amenity2.mp4" muted playsinline></video>
+  <video id="vid-s7" class="clip bg-video" data-start="34.5" data-duration="7" data-track-index="0" src="assets/clips/s7_closing.mp4" muted playsinline></video>
+
+  <div class="vignette" data-layout-ignore></div>
+  <div id="closing-dim" class="dim-layer" data-layout-ignore></div>
+
+  <!-- PERSISTENT TOP BRAND PILL -->
+  <div id="brand-pill-wrap">
+    <div class="glass brand-pill">
+      <div class="brand-title" data-var-text="projectName">TÊN DỰ ÁN BĐS CAO CẤP</div>
+      <div class="brand-sub" data-var-text="projectSub">ĐẠI ĐÔ THỊ BIỂN • KHU VỰC</div>
+    </div>
+  </div>
+
+  <!-- BEAT 1 (0 - 5.5s) -->
+  <div id="ov-s1" class="clip overlay-slot" data-start="0" data-duration="5.5" data-track-index="1" data-track-kind="graphics">
+    <div id="s1-head" class="glass head-card">
+      <div class="head-main">[TIÊU ĐỀ SẢN PHẨM CHỦ LỰC]</div>
+      <div class="head-sub">[QUY MÔ DỰ ÁN • TỔNG VỐN ĐẦU TƯ]</div>
+    </div>
+    <div id="s1-sub" class="glass sub-box" data-layout-allow-caption-zone>
+      [Câu Hook mở đầu nhấn mạnh <span class="sub-hl">quy mô &amp; vị trí đắt giá</span> của dự án,]
+    </div>
+    <div class="source-tag" data-layout-allow-caption-zone>Quay thực tế hệ sinh thái dự án</div>
+  </div>
+
+  <!-- BEAT 2 (5.5 - 11.0s) -->
+  <div id="ov-s2" class="clip overlay-slot" data-start="5.5" data-duration="5.5" data-track-index="1" data-track-kind="graphics">
+    <div id="s2-price" class="glass price-card">
+      <div class="price-eyebrow">ƯU ĐÃI [SẢN PHẨM 1]</div>
+      <div class="price-row">
+        <div>
+          <div class="price-lbl">GIÁ NIÊM YẾT</div>
+          <div class="price-old">[X] TỶ<span id="s2-strike" class="strike-bar"></span></div>
+        </div>
+        <div class="price-arrow">→</div>
+        <div>
+          <div class="price-lbl price-lbl-gold">SAU ƯU ĐÃI CHỈ CÒN</div>
+          <div id="s2-new" class="price-new">[Y] TỶ</div>
+        </div>
+      </div>
+      <div class="price-note">Mức giá tham khảo sau ưu đãi • Quỹ căn giới hạn</div>
+    </div>
+    <div id="s2-sub" class="glass sub-box" data-layout-allow-caption-zone>
+      giá niêm yết [X] tỷ, sau ưu đãi hiện chỉ còn <span class="sub-hl">khoảng [Y] tỷ.</span>
+    </div>
+    <div class="source-tag" data-layout-allow-caption-zone>Quay thực tế hệ sinh thái dự án</div>
+  </div>
+
+  <!-- BEAT 3 (11.0 - 15.5s) -->
+  <div id="ov-s3" class="clip overlay-slot" data-start="11" data-duration="4.5" data-track-index="1" data-track-kind="graphics">
+    <div id="s3-banner" class="glass interrupt-card">
+      <div class="interrupt-title">CHƯA DỪNG LẠI Ở ĐÓ!</div>
+      <div class="interrupt-sub">Xem ngay mức giá dòng [SẢN PHẨM 2]</div>
+    </div>
+    <div id="s3-sub" class="glass sub-box" data-layout-allow-caption-zone>
+      Và đây chưa phải là điều đáng chú ý duy nhất.
+    </div>
+    <div class="source-tag" data-layout-allow-caption-zone>Flycam thực tế khu vực</div>
+  </div>
+
+  <!-- BEAT 4 (15.5 - 21.5s) -->
+  <div id="ov-s4" class="clip overlay-slot" data-start="15.5" data-duration="6" data-track-index="1" data-track-kind="graphics">
+    <div id="s4-price" class="glass price-card">
+      <div class="price-eyebrow">DÒNG [SẢN PHẨM 2]</div>
+      <div class="price-row">
+        <div>
+          <div class="price-lbl">GIÁ NIÊM YẾT</div>
+          <div class="price-old">[A] TỶ<span id="s4-strike" class="strike-bar"></span></div>
+        </div>
+        <div class="price-arrow">→</div>
+        <div>
+          <div class="price-lbl price-lbl-gold">SAU ƯU ĐÃI CHỈ CÒN</div>
+          <div id="s4-new" class="price-new">[B] TỶ</div>
+        </div>
+      </div>
+      <div class="price-note">Quỹ căn giãn xây • Đòn bẩy đầu tư linh hoạt</div>
+    </div>
+    <div id="s4-map" class="glass map-card">
+      <div class="map-title">MẶT BẰNG QUY HOẠCH TỔNG QUAN DỰ ÁN</div>
+      <div class="map-viewport"><img id="s4-map-img" class="map-img" src="assets/images/map_masterplan.jpg" alt="Masterplan" /></div>
+    </div>
+    <div id="s4-sub" class="glass sub-box" data-layout-allow-caption-zone>
+      Dòng [Sản phẩm 2] từ [A] tỷ đang đưa về <span class="sub-hl">khoảng [B] tỷ sau ưu đãi.</span>
+    </div>
+    <div class="source-tag" data-layout-allow-caption-zone>Tài liệu mặt bằng dự án</div>
+  </div>
+
+  <!-- BEAT 5 (21.5 - 28.5s) -->
+  <div id="ov-s5" class="clip overlay-slot" data-start="21.5" data-duration="7" data-track-index="1" data-track-kind="graphics">
+    <div id="s5-head" class="glass head-card">
+      <div class="head-main">BÀI TOÁN DÒNG TIỀN TỐI ƯU</div>
+      <div class="head-sub">CHÍNH SÁCH HỖ TRỢ TÀI CHÍNH ĐỘT PHÁ</div>
+    </div>
+    <div class="kpi-stack">
+      <div id="kpi-1" class="glass kpi-row"><div class="kpi-left"><div class="kpi-bar"></div><div><div class="kpi-title">GIÃN TIẾN ĐỘ</div><div class="kpi-desc">Giảm áp lực thanh toán ban đầu</div></div></div><div class="kpi-val">18 THÁNG</div></div>
+      <div id="kpi-2" class="glass kpi-row"><div class="kpi-left"><div class="kpi-bar"></div><div><div class="kpi-title">HỖ TRỢ LÃI SUẤT</div><div class="kpi-desc">Tối ưu dòng vốn đầu tư</div></div></div><div class="kpi-val">0% / 3 NĂM</div></div>
+      <div id="kpi-3" class="glass kpi-row"><div class="kpi-left"><div class="kpi-bar"></div><div><div class="kpi-title">PHÁP LÝ MINH BẠCH</div><div class="kpi-desc">Tài sản truyền đời lâu dài</div></div></div><div class="kpi-val">SỔ ĐỎ LÂU DÀI</div></div>
+    </div>
+    <div id="s5-sub" class="glass sub-box" data-layout-allow-caption-zone>
+      Giãn tiến độ <span class="sub-hl">18 tháng</span>, hỗ trợ lãi suất <span class="sub-hl">0% trong 3 năm</span>, sổ đỏ lâu dài.
+    </div>
+  </div>
+
+  <!-- BEAT 6 (28.5 - 34.5s) -->
+  <div id="ov-s6" class="clip overlay-slot" data-start="28.5" data-duration="6" data-track-index="1" data-track-kind="graphics">
+    <div id="s6-head" class="glass head-card">
+      <div class="head-main">HỆ SINH THÁI ALL-IN-ONE 5 SAO</div>
+      <div class="head-sub">[TIỆN ÍCH 1] • [TIỆN ÍCH 2] • [TIỆN ÍCH 3]</div>
+    </div>
+    <div id="s6-sub" class="glass sub-box" data-layout-allow-caption-zone>
+      Trọn bộ <span class="sub-hl">hệ sinh thái 5 sao</span> đáp ứng trọn vẹn nhu cầu an cư &amp; nghỉ dưỡng.
+    </div>
+    <div class="source-tag" data-layout-allow-caption-zone>Hình ảnh tiện ích thực tế</div>
+  </div>
+
+  <!-- BEAT 7 (34.5 - 41.5s) -->
+  <div id="ov-s7" class="clip overlay-slot" data-start="34.5" data-duration="7" data-track-index="1" data-track-kind="graphics">
+    <div id="s7-summary" class="glass summary-card">
+      <div class="summary-eyebrow">TỔNG HỢP ƯU ĐÃI ĐỢT NÀY</div>
+      <div class="summary-grid">
+        <div class="summary-col"><div class="sum-lbl">[SP 1]</div><div class="sum-val">~[Y] TỶ</div><div class="sum-note">Niêm yết [X] tỷ</div></div>
+        <div class="summary-col"><div class="sum-lbl">[SP 2]</div><div class="sum-val">~[B] TỶ</div><div class="sum-note">Niêm yết [A] tỷ</div></div>
+        <div class="summary-col"><div class="sum-lbl">HỖ TRỢ LÃI SUẤT</div><div class="sum-val">0% / 3 NĂM</div><div class="sum-note">Giãn tiến độ 18T</div></div>
+      </div>
+    </div>
+    <div id="s7-maps" class="dual-maps">
+      <div class="glass mini-map-card"><div class="mini-map-lbl">MẶT BẰNG PHÂN KHU</div><img class="mini-map-img" src="assets/images/map_subzone.jpg" alt="Subzone" /></div>
+      <div class="glass mini-map-card"><div class="mini-map-lbl">QUY HOẠCH TỔNG THỂ</div><img class="mini-map-img" src="assets/images/map_masterplan.jpg" alt="Masterplan" /></div>
+    </div>
+    <div id="s7-bullets" class="glass bullets-card">
+      <div class="bullets-title">NHẬN TRỌN BỘ TÀI LIỆU CHÍNH THỨC QUA INBOX</div>
+      <div class="bullet-item">• Bảng giá chi tiết từng mã căn &amp; chính sách ưu đãi mới nhất</div>
+      <div class="bullet-item">• Mặt bằng vị trí quỹ căn đẹp &amp; tiến độ thanh toán giãn xây</div>
+      <div class="bullet-item">• Bảng tính dòng tiền chi tiết &amp; ưu đãi HTLS 0%/3 năm</div>
+    </div>
+    <div id="s7-cta" class="cta-wrap">
+      <div class="cta-btn">
+        <div class="cta-main" data-var-text="ctaText">INBOX NGAY NHẬN BẢNG GIÁ</div>
+        <div class="cta-sub">&amp; MẶT BẰNG QUỸ CĂN ƯU ĐÃI CHI TIẾT</div>
+      </div>
+    </div>
+    <div id="s7-sub" class="glass sub-box" data-layout-allow-caption-zone>
+      Inbox ngay nhận bảng giá, mặt bằng quỹ căn &amp; kiểm tra ưu đãi đợt đầu!
+    </div>
+  </div>
+
+  <div id="progress-track" data-layout-ignore><div id="progress-fill"></div></div>
+
+  <!-- AUDIO TRACKS (Voiceover Lane 2, Ducked BGM Lane 3, Restrained SFX Lane 4) -->
+  <audio id="vo-s1" class="clip" data-start="0.20" data-duration="4.80" data-track-index="2" data-volume="1.0" src="assets/audio/vo_s1.wav"></audio>
+  <audio id="vo-s2" class="clip" data-start="5.70" data-duration="4.95" data-track-index="2" data-volume="1.0" src="assets/audio/vo_s2.wav"></audio>
+  <audio id="vo-s3" class="clip" data-start="11.20" data-duration="3.75" data-track-index="2" data-volume="1.0" src="assets/audio/vo_s3.wav"></audio>
+  <audio id="vo-s4" class="clip" data-start="15.70" data-duration="5.05" data-track-index="2" data-volume="1.0" src="assets/audio/vo_s4.wav"></audio>
+  <audio id="vo-s5" class="clip" data-start="21.70" data-duration="6.30" data-track-index="2" data-volume="1.0" src="assets/audio/vo_s5.wav"></audio>
+  <audio id="vo-s6" class="clip" data-start="28.70" data-duration="5.10" data-track-index="2" data-volume="1.0" src="assets/audio/vo_s6.wav"></audio>
+  <audio id="vo-s7" class="clip" data-start="34.70" data-duration="5.15" data-track-index="2" data-volume="1.0" src="assets/audio/vo_s7.wav"></audio>
+
+  <audio id="bgm-main" class="clip" data-start="0" data-duration="41.5" data-track-index="3" data-volume="0.65" src="assets/audio/bgm_3act.m4a"></audio>
+
+  <audio id="sfx-chime-1" class="clip" data-start="5.45" data-duration="0.65" data-track-index="4" data-volume="0.35" src="assets/audio/chime.wav"></audio>
+  <audio id="sfx-whoosh-1" class="clip" data-start="10.90" data-duration="0.45" data-track-index="4" data-volume="0.38" src="assets/audio/whoosh.wav"></audio>
+  <audio id="sfx-chime-2" class="clip" data-start="15.45" data-duration="0.65" data-track-index="4" data-volume="0.35" src="assets/audio/chime.wav"></audio>
+  <audio id="sfx-whoosh-2" class="clip" data-start="21.40" data-duration="0.45" data-track-index="4" data-volume="0.38" src="assets/audio/whoosh.wav"></audio>
+  <audio id="sfx-whoosh-3" class="clip" data-start="28.40" data-duration="0.45" data-track-index="4" data-volume="0.35" src="assets/audio/whoosh.wav"></audio>
+  <audio id="sfx-chime-3" class="clip" data-start="34.45" data-duration="0.65" data-track-index="4" data-volume="0.40" src="assets/audio/chime.wav"></audio>
+</div>
+
+<script>
+  const TOTAL_DUR = 41.5;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const easeOutCubic = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+  const progress = (t, start, dur) => clamp((t - start) / dur, 0, 1);
+  const el = (id) => document.getElementById(id);
+
+  function slideIn(node, t, start, dur, yFrom) {
+    if (!node) return;
+    const p = easeOutCubic(progress(t, start, dur));
+    node.style.opacity = String(p);
+    node.style.transform = `translate3d(0, ${(1 - p) * yFrom}px, 0)`;
+  }
+  function popIn(node, t, start, dur, sFrom) {
+    if (!node) return;
+    const p = easeOutCubic(progress(t, start, dur));
+    node.style.opacity = String(p);
+    node.style.transform = `scale(${sFrom + (1 - sFrom) * p})`;
+  }
+  function kenBurns(id, t, start, dur, s0, s1) {
+    const node = el(id);
+    if (!node) return;
+    node.style.transform = `scale(${(s0 + (s1 - s0) * progress(t, start, dur)).toFixed(4)})`;
+  }
+
+  function renderAt(t) {
+    const pf = el('progress-fill');
+    if (pf) pf.style.transform = `scaleX(${clamp(t / TOTAL_DUR, 0, 1).toFixed(4)})`;
+
+    kenBurns('vid-s1', t, 0, 5.5, 1.00, 1.09);
+    kenBurns('vid-s2', t, 5.5, 5.5, 1.00, 1.08);
+    kenBurns('vid-s3', t, 11.0, 4.5, 1.00, 1.08);
+    kenBurns('vid-s4', t, 15.5, 6.0, 1.00, 1.08);
+    kenBurns('vid-s5', t, 21.5, 7.0, 1.00, 1.08);
+    kenBurns('vid-s6a', t, 28.5, 3.0, 1.00, 1.06);
+    kenBurns('vid-s6b', t, 31.5, 3.0, 1.00, 1.06);
+    kenBurns('vid-s7', t, 34.5, 7.0, 1.00, 1.09);
+
+    const dim = el('closing-dim');
+    if (dim) dim.style.opacity = t >= 34.5 ? String(easeOutCubic(progress(t, 34.5, 0.35))) : '0';
+
+    slideIn(el('s1-head'), t, 0.10, 0.45, -24);
+    slideIn(el('s1-sub'), t, 0.20, 0.40, 22);
+
+    slideIn(el('s2-price'), t, 5.55, 0.40, -24);
+    slideIn(el('s2-sub'), t, 5.70, 0.35, 20);
+    const s2Strike = el('s2-strike');
+    if (s2Strike) s2Strike.style.transform = `scaleX(${easeOutCubic(progress(t, 5.85, 0.35)).toFixed(4)})`;
+    popIn(el('s2-new'), t, 5.95, 0.35, 0.86);
+
+    popIn(el('s3-banner'), t, 11.05, 0.35, 0.90);
+    slideIn(el('s3-sub'), t, 11.20, 0.30, 18);
+
+    slideIn(el('s4-price'), t, 15.55, 0.35, -22);
+    slideIn(el('s4-map'), t, 15.90, 0.45, 28);
+    slideIn(el('s4-sub'), t, 15.70, 0.35, 20);
+    const s4Strike = el('s4-strike');
+    if (s4Strike) s4Strike.style.transform = `scaleX(${easeOutCubic(progress(t, 15.85, 0.35)).toFixed(4)})`;
+    popIn(el('s4-new'), t, 15.95, 0.35, 0.86);
+    const mapImg = el('s4-map-img');
+    if (mapImg) mapImg.style.transform = `scale(${(1.0 + 0.06 * progress(t, 15.9, 5.6)).toFixed(4)})`;
+
+    slideIn(el('s5-head'), t, 21.55, 0.35, -22);
+    slideIn(el('kpi-1'), t, 21.70, 0.35, 28);
+    slideIn(el('kpi-2'), t, 21.95, 0.35, 28);
+    slideIn(el('kpi-3'), t, 22.20, 0.35, 28);
+    slideIn(el('s5-sub'), t, 21.75, 0.35, 18);
+
+    slideIn(el('s6-head'), t, 28.55, 0.35, -22);
+    slideIn(el('s6-sub'), t, 28.70, 0.35, 18);
+
+    slideIn(el('s7-summary'), t, 34.55, 0.38, -22);
+    slideIn(el('s7-maps'), t, 34.75, 0.40, 22);
+    slideIn(el('s7-bullets'), t, 34.95, 0.40, 22);
+    slideIn(el('s7-sub'), t, 34.80, 0.35, 18);
+    const cta = el('s7-cta');
+    if (cta) {
+      const enter = easeOutCubic(progress(t, 35.10, 0.40));
+      const pulse = t > 35.5 ? 1 + 0.018 * Math.sin((t - 35.5) * Math.PI * 1.4) : 1;
+      cta.style.opacity = String(enter);
+      cta.style.transform = `scale(${((0.92 + 0.08 * enter) * pulse).toFixed(4)})`;
+    }
+  }
+
+  window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+  window.__timelines = window.__timelines || {};
+  window.__timelines['bds-luxury-reel'] = {
+    duration: () => TOTAL_DUR,
+    seek: (t) => renderAt(t),
+    pause: () => {},
+  };
+  renderAt(0);
+</script>
+</body>
+</html>
