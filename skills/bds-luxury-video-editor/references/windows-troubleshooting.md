@@ -83,3 +83,11 @@ Tài liệu này ghi nhận toàn bộ lỗi kỹ thuật thực chiến đã g�
 
 - **Triệu chứng:** `gdrive readonly ls` hoặc `download` báo `Quota exceeded ... defaultPerMinutePerProject` kèm trường `window_start_time`.
 - **Khắc phục:** Cộng thêm 60 giây vào `window_start_time` để biết chính xác giây mở cửa sổ hạn mức tiếp theo, hẹn thử lại đúng thời điểm reset thay vì spam liên tục trong cùng một phút.
+
+---
+
+## 8. Đẩy repo Private lên GitHub khi máy chưa cài `git` / `gh`
+
+- Tải bản ZIP portable chính thức của **MinGit** (`git-for-windows/git`) và **GitHub CLI** (`cli/cli`) vào `.tools/mingit` và `.tools/gh`.
+- Chạy `gh.exe auth login --hostname github.com --git-protocol https --web --skip-ssh-key` để lấy mã xác thực 8 ký tự cho `https://github.com/login/device`.
+- Sau khi người dùng xác nhận trên trình duyệt, chạy `gh.exe auth setup-git --hostname github.com` rồi `git.exe push -u origin main`.

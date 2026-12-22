@@ -29,6 +29,8 @@ Quy trình sản xuất video dọc `9:16` (`1080×1920`, `30 fps`) khép kín c
 
 ## Quy trình thực hiện 7 bước
 
+> **Nguyên tắc bắt buộc (Mặc định luôn có Voiceover):** Mọi video BĐS 9:16 khi xuất bản bằng HyperFrames hoặc Remotion **bắt buộc phải có giọng đọc nam tiếng Việt truyền cảm (`vi-VN-NamMinhNeural`, master `-16 LUFS`, nhạc nền hạ thấp dưới giọng đọc)** khớp toàn bộ text phụ đề trên màn hình. Không bao giờ bàn giao bản chỉ có nhạc nền/không voice trừ khi người dùng yêu cầu rõ "không lồng tiếng".
+
 ### Bước 1 — Thiết lập thư mục dự án chuẩn hóa
 Khởi tạo cấu trúc thư mục tách bạch tài nguyên, kịch bản, mã dựng và thành phẩm xuất bản:
 
