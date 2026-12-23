@@ -91,7 +91,7 @@ Xem chi tiết lệnh trong [templates/ffmpeg-prep.ps1](./templates/ffmpeg-prep.
    - Chạy `npx.cmd tsc --noEmit` (0 lỗi), render thử 1 khung hình Price Card bằng `remotion still` để kiểm tra dấu tiếng Việt (`Ỷ`), sau đó render đầy đủ với `--concurrency=2 --browser-executable="<path-to-chrome>"`.
    - **Quan trọng trên máy RAM < 16 GB:** Render tuần tự từng engine (xong HyperFrames rồi mới chạy Remotion) để tránh tràn RAM.
 
-### Bước 7 — Kiểm duyệt khung hình, âm thanh & mở HyperFrames Studio trước khi bàn giao
+### Bước 7 — Kiểm duyệt khung hình, âm thanh & xuất dự án CapCut Desktop trước khi bàn giao
 **Không bàn giao video khi chưa hoàn thành đủ 3 tiêu chí:**
 1. **Kiểm duyệt hình ảnh:** Trích contact sheet `0.5 fps` (`ffmpeg -i <out.mp4> -vf "fps=0.5,scale=360:-1,tile=4x4" -frames:v 1 verify.jpg`) và xem từng ô ảnh bằng `read_file`:
    - Kiểm tra tuyệt đối không lọt chữ/thẻ cũ từ video nguồn ở đầu hoặc cuối mỗi clip.
@@ -100,7 +100,7 @@ Xem chi tiết lệnh trong [templates/ffmpeg-prep.ps1](./templates/ffmpeg-prep.
 2. **Kiểm duyệt âm thanh:** Chạy `ffmpeg -i <out.mp4> -af volumedetect -f null -` và `showspectrumpic`:
    - `mean_volume` nằm quanh **`-20 dB` đến `-17 dB`**, `max_volume` nằm quanh **`-6 dB` đến `-3 dB`** (không clipping `0 dB`).
    - Phổ âm thanh cho thấy đủ các đoạn giọng nói rõ ràng, có khoảng nghỉ sạch và SFX không đè lên chữ.
-3. **Mở sẵn bản chỉnh sửa trực tiếp trên HyperFrames Studio (bắt buộc trước khi trả sản phẩm):**
-   - Khởi chạy máy chủ Studio từ thư mục `videos/<slug>-hyperframes/` để người dùng có thể chỉnh sửa trực tiếp từng khung hình, text và track voiceover trước khi chốt xuất bản cuối cùng.
-   - Trên Windows, chạy `npx.cmd hyperframes preview --foreground --no-open --port 3002` với chế độ chạy nền `IsDaemon: true` và `BypassSandbox: true` (tránh dùng `--background` khiến Windows tự đóng tiến trình khi lệnh kết thúc).
-   - Mở trực tiếp `studioUrl` đầy đủ (`http://127.0.0.1:<port>/?hf_key=<key>#project/<project-name>`) trong khung trình duyệt và gửi kèm cho người dùng cả link Studio web đang chạy lẫn link tải ứng dụng desktop HyperFrames (`https://hyperframes.studio/studio/download?os=windows&src=cli`, lưu ý dừng preview web trước khi chạy `hyperframes open .`).
+3. **Xuất sẵn dự án chỉnh sửa trực tiếp trên CapCut Desktop (bắt buộc trước khi trả sản phẩm):**
+   - Tạo sẵn một **CapCut Desktop Draft** trong `%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft\` (tách riêng track video clips, track text chỉnh sửa được và các track voiceover / nhạc nền / ambience / SFX) để người dùng mở trực tiếp trên **CapCut Desktop (Windows)** chỉnh sửa khung hình, text, chuyển cảnh và voice.
+   - Kèm thêm thư mục dự phòng `05_project-files/capcut-pack/` chứa đầy đủ clip sạch, audio tách track và file phụ đề `.srt` khớp mốc giây để có thể import thủ công nếu cần.
+   - Không khởi chạy HyperFrames Studio web preview trừ khi người dùng yêu cầu rõ.
